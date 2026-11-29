@@ -4,8 +4,8 @@
   "description": "Smart daily farming advisor, live weather forecast, Plan B rescheduler, and crop memory logbook.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#eef3ea",
-  "theme_color": "#2f9e5a",
+  "background_color": "#F5F7F2",
+  "theme_color": "#2E8B57",
   "icons": [
     {
       "src": "/favicon.svg",
