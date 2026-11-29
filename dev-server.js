@@ -14,7 +14,7 @@ for (const envFile of [".env", ".env.local"]) {
       if (!trimmed || trimmed.startsWith("#")) continue;
       const eq = trimmed.indexOf("=");
       if (eq <= 0) continue;
-      const key = trimmed.slice(eq <= 0 ? 0 : 0, eq).trim();
+      const key = trimmed.slice(0, eq).trim();
       let val = trimmed.slice(eq + 1).trim();
       if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
         val = val.slice(1, -1);
@@ -53,15 +53,10 @@ async function requestListener(req, res) {
   }
 
   const relPath = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-  const safePath = path.normalize(path.join(__dirname, relPath));
-  if (!safePath.startsWith(__dirname) || pathname.includes("/api/")) {
-    res.writeHead(403);
-    return res.end("Forbidden");
-  }
-
-  let target = safePath;
-  if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) {
-    target = path.join(__dirname, "index.html");
+  const publicDir = path.join(__dirname, "public");
+  let target = path.normalize(path.join(publicDir, relPath));
+  if (!target.startsWith(publicDir) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+    target = path.join(publicDir, "index.html");
   }
 
   const ext = path.extname(target).toLowerCase();

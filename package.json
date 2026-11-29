@@ -4,8 +4,8 @@
   "private": true,
   "description": "KisanMitra — Smart daily farming advisor & AI Crop Doctor PWA ready for Vercel",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js",
     "build": "echo 'Static build ready'"
   },
   "engines": {
