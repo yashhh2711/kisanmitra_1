@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="KisanMitra — Smart daily farming advisor, live weather forecast, Plan B rescheduler, crop memory logbook, and voice guidance for Indian farmers.">
+  <meta name="theme-color" content="#2f9e5a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta property="og:title" content="KisanMitra — Smart Kheti Salahkar">
+  <meta property="og:description" content="Aaj ke kheti kaam, live mausam, Plan B, khet ki yaaddasht aur awaaz mein salah.">
+  <meta property="og:type" content="website">
+  <title>KisanMitra</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Profile Gate -->
+  <main class="app" id="gate" hidden>
+    <div class="row sp" style="margin-bottom:6px">
+      <div>
+        <h1>🌾 KisanMitra</h1>
+        <div class="sub" data-i18n="gateSub">Apna kisan profile chuno ya naya banao</div>
+      </div>
+      <div class="row" style="gap:6px">
+        <button type="button" class="icon-btn" id="gateLangBtn" aria-label="Change language" title="Bhasha badlo">🌐</button>
+        <button type="button" class="icon-btn" id="gateThemeBtn" aria-label="Toggle theme" title="Theme badlo">🌓</button>
+      </div>
+    </div>
+
+    <h2 data-i18n="profilesHeading">Kisan profiles</h2>
+    <div id="plist"></div>
+
+    <div class="row sp" style="margin-top:20px;margin-bottom:10px">
+      <h2 style="margin:0" data-i18n="newProfileHeading">Naya profile banao</h2>
+      <button type="button" class="chip" id="seedDemoBtn" hidden data-i18n="loadDemo">Demo profiles lao</button>
+    </div>
+
+    <form class="card" id="newProfileForm" novalidate>
+      <label for="nName"><span data-i18n="lblName">Naam</span> *</label>
+      <input id="nName" autocomplete="name" placeholder="jaise: Ramesh Yadav" required>
+
+      <label for="nVil"><span data-i18n="lblVillage">Gaon</span> *</label>
+      <input id="nVil" autocomplete="address-level2" placeholder="jaise: Sikandrabad" required>
+
+      <label for="nDist" data-i18n="lblDistrict">Zila</label>
+      <input id="nDist" autocomplete="address-level1" placeholder="jaise: Bulandshahr">
+
+      <label for="nPh" data-i18n="lblPhone">Mobile number</label>
+      <input id="nPh" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit number">
+
+      <label for="nExp" data-i18n="lblExp">Kheti ka anubhav (saal)</label>
+      <input id="nExp" type="number" min="0" max="80" placeholder="jaise: 12">
+
+      <label for="nLang" data-i18n="lblVoiceLang">Awaaz ki bhasha</label>
+      <select id="nLang">
+        <option value="hi-IN">Hindi (हिन्दी)</option>
+        <option value="en-IN">English (India)</option>
+      </select>
+
+      <div class="err" id="nErr" role="alert" hidden></div>
+      <button type="submit" class="btn" id="nBtn" data-i18n="btnCreateProfile">Profile banao</button>
+    </form>
+  </main>
+
+  <!-- Main App -->
+  <div class="app" id="app" hidden>
+    <header class="row sp app-header">
+      <div class="row" style="min-width:0;flex:1">
+        <div class="av" id="hAv" aria-hidden="true"></div>
+        <div style="min-width:0">
+          <h1 id="greet" class="truncate"></h1>
+          <div class="sub truncate" id="hSub"></div>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;flex:none">
+        <button type="button" class="icon-btn" id="langBtn" aria-label="Change app language" title="Bhasha badlo">🌐</button>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark or light theme" title="Theme badlo">🌓</button>
+        <button type="button" class="chip" id="switchBtn" data-i18n="btnSwitch">Badlo</button>
+      </div>
+    </header>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- View 0: Aaj -->
+    <section class="view on" id="v0" aria-labelledby="tab0">
+      <div class="row sp" style="margin:18px 0 10px">
+        <h2 style="margin:0" data-i18n="todayTasksHeading">Aaj ke kaam</h2>
+        <span class="sub" id="taskProgress"></span>
+      </div>
+      <div class="card" id="todayTasks"></div>
+
+      <button type="button" class="card cd-banner" id="openDoctorQuick">
+        <span class="cd-banner-ic" aria-hidden="true">🩺</span>
+        <span style="flex:1;min-width:0;text-align:left">
+          <strong style="display:block;font-size:14.5px" data-i18n="cdTitle">AI Crop Doctor</strong>
+          <span class="sub" data-i18n="cdSubtitle">फसल की फोटो खींचें और बीमारी की जानकारी पाएं</span>
+        </span>
+        <span class="tag" data-i18n="cdQuickCta">Jaanch</span>
+      </button>
+
+      <h2 data-i18n="myFieldsHeading">Mere khet</h2>
+      <div class="chips" id="fieldChips" role="tablist" aria-label="Fields"></div>
+      <div id="fieldBox"></div>
+    </section>
+
+    <!-- View 1: Plan B -->
+    <section class="view" id="v1" aria-labelledby="tab1">
+      <h2><span data-i18n="planBHeading">Kya agar...? Plan B</span> <span class="tag" data-i18n="favTag">Smart</span></h2>
+      <div class="card">
+        <div class="sub" style="margin-bottom:10px" data-i18n="planBSub">Koi kaam waqt par na ho paya? Mausam ke hisaab se agla best din dekho.</div>
+        <label for="planSel" data-i18n="lblPlannedTask">Planned kaam</label>
+        <select id="planSel"></select>
+        <label for="reason" data-i18n="lblMissReason">Kaam kyun miss hua?</label>
+        <select id="reason"></select>
+        <button type="button" class="btn" id="planBtn" data-i18n="btnShowPlanB">Plan B dikhao</button>
+      </div>
+      <div id="planOut"></div>
+    </section>
+
+    <!-- View 2: Yaaddasht -->
+    <section class="view" id="v2" aria-labelledby="tab2">
+      <h2 data-i18n="memHeading">Khet ki yaaddasht</h2>
+      <div class="hint" data-i18n="memHint">Kaam aur nateeja likho. Agli salah mein ye history use hoti hai.</div>
+      <form class="card" id="memForm" novalidate>
+        <label for="mField" data-i18n="lblField">Khet</label>
+        <select id="mField"></select>
+
+        <div class="grid2">
+          <div>
+            <label for="mTask" data-i18n="lblTask">Kaam</label>
+            <select id="mTask"></select>
+          </div>
+          <div>
+            <label for="mDate" data-i18n="lblDate">Tareekh</label>
+            <input id="mDate" type="date">
+          </div>
+        </div>
+
+        <label for="mRes" data-i18n="lblResult">Nateeja kya raha?</label>
+        <input id="mRes" placeholder="jaise: patte hare ho gaye">
+
+        <div class="err" id="mErr" role="alert" hidden></div>
+        <button type="submit" class="btn" id="mSave" data-i18n="btnSaveMem">✔ Kaam poora, save karo</button>
+      </form>
+
+      <div class="row sp" style="margin:14px 0 8px">
+        <h3 style="margin:0" data-i18n="memHistoryHeading">Pichhle records</h3>
+        <select id="mFilter" class="compact-sel" aria-label="Filter memory by field"></select>
+      </div>
+      <div id="mList"></div>
+    </section>
+
+    <!-- View 3: Samjhao -->
+    <section class="view" id="v3" aria-labelledby="tab3">
+      <h2 data-i18n="explainHeading">Meri salah samjhao</h2>
+      <div class="sub" style="margin-bottom:10px" id="qFor"></div>
+      <div class="chips" id="qChips"></div>
+      <div class="card">
+        <div class="row sp">
+          <h3 id="qTitle"></h3>
+          <span class="tag" id="qConf"></span>
+        </div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <p id="qText" style="margin:0 0 12px"></p>
+        <div class="err" id="ttsErr" role="alert" hidden></div>
+        <button type="button" class="btn" id="speak">🔊 Awaaz mein suno</button>
+      </div>
+    </section>
+
+    <!-- View 4: Profile -->
+    <section class="view" id="v4" aria-labelledby="tab4">
+      <div class="row sp" style="margin:18px 0 10px">
+        <h2 style="margin:0" data-i18n="myProfileHeading">Mera profile</h2>
+        <button type="button" class="chip" id="editProfBtn" data-i18n="btnEdit">Badlo</button>
+      </div>
+      <div class="card" id="profCard"></div>
+
+      <form class="card" id="editProfForm" hidden novalidate>
+        <h3 style="margin-bottom:10px" data-i18n="editProfileTitle">Profile update karo</h3>
+        <label for="eName"><span data-i18n="lblName">Naam</span> *</label>
+        <input id="eName" required>
+        <label for="eVil"><span data-i18n="lblVillage">Gaon</span> *</label>
+        <input id="eVil" required>
+        <label for="eDist" data-i18n="lblDistrict">Zila</label>
+        <input id="eDist">
+        <label for="ePh" data-i18n="lblPhone">Mobile number</label>
+        <input id="ePh" type="tel" inputmode="numeric" maxlength="10">
+        <label for="eExp" data-i18n="lblExp">Kheti ka anubhav (saal)</label>
+        <input id="eExp" type="number" min="0" max="80">
+        <label for="eLang" data-i18n="lblVoiceLang">Awaaz ki bhasha</label>
+        <select id="eLang">
+          <option value="hi-IN">Hindi (हिन्दी)</option>
+          <option value="en-IN">English (India)</option>
+        </select>
+        <div class="err" id="eErr" role="alert" hidden></div>
+        <div class="row">
+          <button type="submit" class="btn" data-i18n="btnSave">Save karo</button>
+          <button type="button" class="btn o" id="cancelEditProf" data-i18n="btnCancel">Radd karo</button>
+        </div>
+      </form>
+
+      <h2 data-i18n="myFieldsHeading">Mere khet</h2>
+      <div id="fList"></div>
+
+      <form class="card" id="addFieldForm" novalidate>
+        <h3 style="margin-bottom:10px" id="fieldFormTitle" data-i18n="addFieldHeading">Naya khet jodo</h3>
+        <input type="hidden" id="editFieldId" value="">
+        <label for="aName" data-i18n="lblFieldName">Khet ka naam</label>
+        <input id="aName" placeholder="jaise: Neeche wala khet">
+        <label for="aCrop" data-i18n="lblCrop">Fasal</label>
+        <select id="aCrop"></select>
+        <label for="aSize" data-i18n="lblSize">Size (hectare)</label>
+        <input id="aSize" type="number" min="0.1" step="0.1" placeholder="jaise: 2.5">
+        <label for="aSow" data-i18n="lblSowDate">Buwai ki tareekh</label>
+        <input id="aSow" type="date">
+        <div class="err" id="aErr" role="alert" hidden></div>
+        <div class="row">
+          <button type="submit" class="btn" id="aBtn" data-i18n="btnAddField">Khet jodo</button>
+          <button type="button" class="btn o" id="cancelEditField" hidden data-i18n="btnCancel">Radd karo</button>
+        </div>
+      </form>
+
+      <h2 data-i18n="dataBackupHeading">Data backup</h2>
+      <div class="card">
+        <div class="sub" style="margin-bottom:10px" data-i18n="backupSub">Apna data phone/computer mein save karo ya purana backup wapas lao.</div>
+        <div class="row">
+          <button type="button" class="btn o" id="exportBtn" data-i18n="btnExport">⬇ Backup download</button>
+          <button type="button" class="btn o" id="importBtn" data-i18n="btnImport">⬆ Backup restore</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+
+      <button type="button" class="btn o" id="logout" style="margin-bottom:10px" data-i18n="btnOtherProfile">Doosra profile chuno</button>
+      <button type="button" class="btn d" id="delProf" data-i18n="btnDeleteProfile">Ye profile hatao</button>
+    </section>
+
+    <!-- View 5: AI Crop Doctor -->
+    <section class="view" id="v5" aria-labelledby="tab5">
+      <div class="row sp" style="margin:18px 0 4px">
+        <div>
+          <h2 style="margin:0" data-i18n="cdTitle">AI Crop Doctor</h2>
+          <div class="sub" data-i18n="cdSubtitle">फसल की फोटो खींचें और बीमारी की जानकारी पाएं</div>
+        </div>
+        <span class="tag" id="cdApiStatus" hidden></span>
+      </div>
+
+      <div class="card" id="cdUploadCard" style="margin-top:12px">
+        <div class="cd-drop" id="cdDropzone" tabindex="0" role="button" aria-label="Upload crop photograph">
+          <div class="cd-drop-ic" aria-hidden="true">🌿📷</div>
+          <div class="cd-drop-title" data-i18n="cdDropTitle">Patte, tane ya fal ki saaf photo upload karein</div>
+          <div class="sub" data-i18n="cdDropSub">JPG, PNG ya WebP (max 10 MB) · Roshni mein kareeb se photo lein</div>
+        </div>
+
+        <input type="file" id="cdCamInput" accept="image/*" capture="environment" hidden>
+        <input type="file" id="cdGalInput" accept="image/jpeg,image/png,image/webp,image/*" hidden>
+
+        <div class="grid2" style="margin-top:10px;margin-bottom:12px">
+          <button type="button" class="btn o" id="cdCamBtn" data-i18n="cdCamBtn">📷 Camera se khincho</button>
+          <button type="button" class="btn o" id="cdGalBtn" data-i18n="cdGalBtn">🖼️ Gallery se chuno</button>
+        </div>
+
+        <div class="cd-preview" id="cdPreviewWrap" hidden>
+          <img id="cdPreviewImg" alt="Crop photo preview">
+          <div class="row sp cd-preview-bar">
+            <span class="sub" id="cdImgMeta"></span>
+            <div class="row" style="gap:6px">
+              <button type="button" class="chip" id="cdReplaceBtn" data-i18n="cdReplaceBtn">Badlo</button>
+              <button type="button" class="x" id="cdRemoveBtn" data-i18n="cdRemoveBtn">Hatao</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="cdField" data-i18n="cdLblField">Prabhavit khet</label>
+            <select id="cdField"></select>
+          </div>
+          <div>
+            <label for="cdCrop" data-i18n="cdLblCrop">Fasal chuno (optional)</label>
+            <select id="cdCrop"></select>
+          </div>
+        </div>
+
+        <label for="cdNotes" data-i18n="cdLblNotes">Kya dikkat dikh rahi hai? (optional)</label>
+        <input id="cdNotes" maxlength="250" placeholder="jaise: patte peele ho rahe hain, daag dikh rahe hain">
+
+        <div class="err" id="cdErr" role="alert" hidden></div>
+
+        <button type="button" class="btn" id="cdAnalyzeBtn" data-i18n="cdAnalyzeBtn">बीमारी पहचानें</button>
+
+        <div class="cd-loading" id="cdLoading" hidden aria-live="polite">
+          <div class="cd-spinner" aria-hidden="true"></div>
+          <div>
+            <strong id="cdLoadTitle" data-i18n="cdLoadTitle">AI photo ki jaanch kar raha hai...</strong>
+            <div class="sub" id="cdLoadSub" data-i18n="cdLoadSub">Patte, rang, dhabbe aur fasal ke lakshan dekhe ja rahe hain</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cdResultBox"></div>
+
+      <div class="row sp" style="margin:20px 0 10px">
+        <h2 style="margin:0" data-i18n="cdHistHeading">Purani jaanch (History)</h2>
+        <div class="row" style="gap:6px">
+          <button type="button" class="chip" id="cdCompareToggle" hidden data-i18n="cdCompareBtn">⚖️ Compare</button>
+          <select id="cdHistFilter" class="compact-sel" aria-label="Filter diagnosis history by field"></select>
+        </div>
+      </div>
+      <div id="cdCompareHint" class="hint" hidden data-i18n="cdCompareHint">Tulna karne ke liye neeche se koi 2 purani jaanch chuno.</div>
+      <div id="cdCompareBox"></div>
+      <div id="cdHistoryList"></div>
+    </section>
+
+    <nav aria-label="Main navigation">
+      <div id="nav"></div>
+    </nav>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Environment variables and credentials
+.env
+.env.local
+*.local
+
+# Node modules
+node_modules/
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db

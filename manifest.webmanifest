@@ -1,0 +1,17 @@
+{
+  "name": "KisanMitra",
+  "short_name": "KisanMitra",
+  "description": "Smart daily farming advisor, live weather forecast, Plan B rescheduler, and crop memory logbook.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef3ea",
+  "theme_color": "#2f9e5a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
