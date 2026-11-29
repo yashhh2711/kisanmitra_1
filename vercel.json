@@ -3,7 +3,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
-    "api/*.js": {
+    "api/crop-doctor.js": {
+      "maxDuration": 30
+    },
+    "api/crop-doctor-chat.js": {
       "maxDuration": 30
     }
   },
@@ -25,7 +28,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|styles\\.css|app\\.js|favicon\\.svg|manifest\\.webmanifest|sw\\.js).*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

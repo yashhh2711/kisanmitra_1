@@ -683,10 +683,17 @@ async function askCropDoctorFollowUp({ question, diagnosis, history, uiLang }) {
   return askCropDoctorFollowUpWithOpenAI(cfg, { question: cleanQuestion, diagnosis, history, uiLang }, timeoutMs);
 }
 
-module.exports = {
+function dummyHandler(req, res) {
+  res.statusCode = 404;
+  res.setHeader("Content-Type", "application/json");
+  res.end(JSON.stringify({ error: "NOT_FOUND" }));
+}
+
+module.exports = dummyHandler;
+Object.assign(module.exports, {
   sendJson,
   readJsonBody,
   analyzeCropImage,
   askCropDoctorFollowUp,
   getProviderConfig
-};
+});

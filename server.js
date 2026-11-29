@@ -14,7 +14,7 @@ for (const envFile of [".env", ".env.local"]) {
       if (!trimmed || trimmed.startsWith("#")) continue;
       const eq = trimmed.indexOf("=");
       if (eq <= 0) continue;
-      const key = trimmed.slice(0, eq).trim();
+      const key = trimmed.slice(eq <= 0 ? 0 : 0, eq).trim();
       let val = trimmed.slice(eq + 1).trim();
       if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
         val = val.slice(1, -1);
@@ -41,7 +41,7 @@ const MIME = {
 
 const PORT = Number(process.env.PORT) || 3000;
 
-const server = http.createServer(async (req, res) => {
+async function requestListener(req, res) {
   const reqUrl = new URL(req.url, `http://localhost:${PORT}`);
   const pathname = decodeURIComponent(reqUrl.pathname);
 
@@ -67,8 +67,14 @@ const server = http.createServer(async (req, res) => {
   const ext = path.extname(target).toLowerCase();
   res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
   fs.createReadStream(target).pipe(res);
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`KisanMitra server running at http://localhost:${PORT}`);
-});
+const server = http.createServer(requestListener);
+
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`KisanMitra server running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = requestListener;
