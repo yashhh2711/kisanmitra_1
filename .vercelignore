@@ -1,0 +1,7 @@
+# Ignore local dev server on Vercel so Vercel serves static files directly from CDN
+server.js
+
+# Ignore environment credentials
+.env
+.env.local
+*.local
