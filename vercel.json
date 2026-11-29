@@ -3,6 +3,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
+    "server.js": {
+      "maxDuration": 60,
+      "includeFiles": "public/**"
+    },
     "api/crop-doctor.js": {
       "maxDuration": 30
     },
@@ -24,12 +28,6 @@
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
     }
   ]
 }

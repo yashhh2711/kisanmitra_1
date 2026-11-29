@@ -1,6 +1,3 @@
-# Ignore local dev server on Vercel
-dev-server.js
-
 # Ignore environment credentials
 .env
 .env.local
