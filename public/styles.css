@@ -1,7 +1,7 @@
 /* ==========================================================================
    KISANMITRA — PREMIUM AGRICULTURAL TECH UI SYSTEM
    Inspired by Dribbble Modern Farm & Telemetry Interfaces
-   Palette: Lime Green (#A1D99B), Deep Black (#080808), Soft Off-White (#F5F7F2)
+   Palette: Lime Green (#A1D99B), Muted Slate (#B3B3B3), Soft Off-White (#F5F7F2)
    ========================================================================== */
 
 :root {
@@ -9,10 +9,10 @@
   --lime: #A1D99B;
   --lime-glow: rgba(161, 217, 155, 0.38);
   --lime-subtle: rgba(161, 217, 155, 0.12);
-  --black: #080808;
-  --dark-forest: #0E1610;
-  --dark-card: #121D15;
-  --dark-surface: #18251C;
+  --black: #B3B3B3;
+  --dark-forest: #B3B3B3;
+  --dark-card: #B3B3B3;
+  --dark-surface: #B3B3B3;
   
   /* Light Theme Surfaces */
   --bg: #F5F7F2;
@@ -52,7 +52,7 @@
 /* Dark Mode Overrides */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #080808;
+    --bg: #B3B3B3;
     --card: #111A13;
     --card-elevated: #16241A;
     --ink: #F2F7F2;
@@ -72,7 +72,7 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #080808;
+  --bg: #B3B3B3;
   --card: #111A13;
   --card-elevated: #16241A;
   --ink: #F2F7F2;
@@ -206,18 +206,18 @@ h3 {
 
 /* Dark contrast card for Weather section */
 .card:has(.wx-bar) {
-  background: linear-gradient(155deg, #131E15 0%, #090E0A 100%);
-  color: #F2F7F2;
-  border: 1px solid rgba(161, 217, 155, 0.18);
-  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.45);
+  background: #B3B3B3;
+  color: #0A140D;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.15);
 }
 
 .card:has(.wx-bar) h3 {
-  color: #FFFFFF;
+  color: #0A140D;
 }
 
 .card:has(.wx-bar) .wx-status {
-  color: #A0B4A4;
+  color: #2F3E32;
 }
 
 /* Field telemetry card (conic ring) */
@@ -273,7 +273,7 @@ h3 {
 
 .chip.on {
   background: var(--lime);
-  color: #080808;
+  color: #B3B3B3;
   border-color: var(--lime);
   box-shadow: var(--shadow-lime);
   font-weight: 700;
@@ -317,7 +317,7 @@ h3 {
   padding: 5px 12px;
   border-radius: var(--r-pill);
   background: var(--lime);
-  color: #080808;
+  color: #B3B3B3;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
@@ -340,7 +340,7 @@ h3 {
 /* Primary Action Buttons */
 .btn {
   background: var(--lime);
-  color: #080808;
+  color: #B3B3B3;
   border: 0;
   border-radius: var(--r-pill);
   padding: 13px 20px;
@@ -442,7 +442,7 @@ input:focus-visible {
   place-items: center;
   cursor: pointer;
   background: var(--card);
-  color: #080808;
+  color: #B3B3B3;
   font-size: 14px;
   font-weight: 800;
   padding: 0;
@@ -457,7 +457,7 @@ input:focus-visible {
 .box.on {
   background: var(--lime);
   border-color: var(--lime);
-  color: #080808;
+  color: #B3B3B3;
   box-shadow: 0 3px 10px rgba(161, 217, 155, 0.4);
 }
 
@@ -485,14 +485,13 @@ input:focus-visible {
   gap: 14px;
   width: 100%;
   cursor: pointer;
-  color: #FFFFFF;
+  color: #0A140D;
   font: inherit;
   border: 1px solid rgba(161, 217, 155, 0.25);
   border-radius: var(--r-card);
   padding: 18px;
   background: 
-    linear-gradient(135deg, rgba(8, 18, 10, 0.88) 0%, rgba(14, 28, 18, 0.94) 100%),
-    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=800&auto=format&fit=crop");
+    linear-gradient(135deg, rgba(179, 179, 179, 0.94) 0%, rgba(195, 195, 195, 0.96) 100%), url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=800&auto=format&fit=crop");
   background-size: cover;
   background-position: center;
   box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.4);
@@ -509,7 +508,7 @@ input:focus-visible {
   height: 48px;
   border-radius: 16px;
   background: var(--lime);
-  color: #080808;
+  color: #B3B3B3;
   display: grid;
   place-items: center;
   font-size: 22px;
@@ -518,20 +517,20 @@ input:focus-visible {
 }
 
 .cd-banner strong {
-  color: #FFFFFF;
+  color: #0A140D;
   font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .cd-banner .sub {
-  color: #A6BBA8;
+  color: #324436;
   font-size: 12.5px;
 }
 
 .cd-banner .tag {
   background: var(--lime);
-  color: #080808;
+  color: #B3B3B3;
   font-size: 12px;
   font-weight: 800;
   padding: 6px 14px;
@@ -633,12 +632,12 @@ input:focus-visible {
   text-align: center;
   border-radius: 20px;
   padding: 12px 6px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.45);
   font: inherit;
   font-size: 12px;
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #E2ECE3;
+  color: #0A140D;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -650,7 +649,7 @@ input:focus-visible {
 
 .day.sel {
   background: var(--lime);
-  color: #080808;
+  color: #B3B3B3;
   border-color: var(--lime);
   font-weight: 700;
   box-shadow: var(--shadow-lime);
@@ -680,7 +679,7 @@ input:focus-visible {
 }
 
 .stats div {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   padding: 12px 8px;
@@ -692,7 +691,7 @@ input:focus-visible {
   font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--lime);
+  color: #0A140D;
   margin-bottom: 2px;
 }
 
@@ -809,7 +808,7 @@ input:focus-visible {
   font-weight: 700;
   cursor: pointer;
   background: var(--lime);
-  color: #080808;
+  color: #B3B3B3;
 }
 
 .x {
@@ -923,7 +922,7 @@ nav div {
   width: 100%;
   gap: 4px;
   padding: 6px 8px;
-  background: rgba(8, 14, 9, 0.92);
+  background: rgba(179, 179, 179, 0.94);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-radius: var(--r-pill);
@@ -936,7 +935,7 @@ nav button {
   flex: 1;
   border: 0;
   background: none;
-  color: rgba(255, 255, 255, 0.65);
+  color: #2E3D30;
   font: inherit;
   font-size: 11px;
   font-weight: 600;
@@ -958,13 +957,13 @@ nav button span {
 }
 
 nav button:hover:not(.on) {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.08);
+  color: #0A140D;
+  background: rgba(255, 255, 255, 0.4);
 }
 
 nav button.on {
   background: var(--lime);
-  color: #080808;
+  color: #B3B3B3;
   font-weight: 800;
   box-shadow: 0 4px 16px rgba(161, 217, 155, 0.45);
   transform: translateY(-2px);
@@ -992,8 +991,8 @@ nav button.on {
 }
 
 .toast {
-  background: #080808;
-  color: var(--lime);
+  background: #B3B3B3;
+  color: #0A140D;
   border: 1px solid rgba(161, 217, 155, 0.3);
   border-radius: var(--r-pill);
   padding: 12px 18px;
@@ -1011,7 +1010,7 @@ nav button.on {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #080808;
+  color: #B3B3B3;
   background: var(--lime);
   font-weight: 800;
   flex: none;
@@ -1200,7 +1199,7 @@ nav button.on {
 .cd-msg.user {
   align-self: flex-end;
   background: var(--lime);
-  color: #080808;
+  color: #B3B3B3;
   font-weight: 600;
   max-width: 85%;
   border-bottom-right-radius: 4px;
